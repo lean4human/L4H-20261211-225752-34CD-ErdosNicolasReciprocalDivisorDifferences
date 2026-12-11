@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $\\tau(n)$ be the number of positive divisors of $n$. List those divisors in increasing order as $1=d_1<\\cdots<d_{\\tau(n)}=n$",
+      "id": "positive-divisors-and-cardinality",
+      "lean_fragment": "n.divisors fun d =>\n      Finset.sum n.divisors fun e =>\n        if d < e then ((e - d : ℕ) : ℚ)⁻¹ else 0) < (n.divisors.card : ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\widehat H(n)=\\sum_{1\\le i<j\\le\\tau(n)}\\frac{1}{d_j-d_i}.$$",
+      "id": "reciprocal-gap-sum",
+      "lean_fragment": "Finset.sum n.divisors fun d =>\n      Finset.sum n.divisors fun e =>\n        if d < e then ((e - d : ℕ) : ℚ)⁻¹ else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every positive integer $n>5040$,",
+      "id": "universal-domain-and-threshold",
+      "lean_fragment": "∀ n : ℕ, 5040 < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\widehat H(n)<\\tau(n).$$",
+      "id": "strict-upper-bound",
+      "lean_fragment": "if d < e then ((e - d : ℕ) : ℚ)⁻¹ else 0) < (n.divisors.card : ℚ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-fda14fb1596d917460e01f8d9dffe4cc8a65600c",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement makes the divisor set, the single contribution of each pair and the strict threshold explicit. Rational arithmetic represents the finite sum and its comparison exactly.",
+      "credit": "Paul Erdős and Jean-Louis Nicolas posed the conjecture on page 390 of their 1989 paper. Trureturing supplied a later unconditional Lean proof of the same conjecture.",
+      "motivation": "For a positive integer, each pair of distinct positive divisors contributes the reciprocal of its gap. The conjecture asks whether the total is strictly smaller than the divisor count for every integer greater than five thousand forty.",
+      "statement": "Let $\\tau(n)$ be the number of positive divisors of $n$. List those divisors in increasing order as $1=d_1<\\cdots<d_{\\tau(n)}=n$, and define\n\n$$\\widehat H(n)=\\sum_{1\\le i<j\\le\\tau(n)}\\frac{1}{d_j-d_i}.$$\n\nProve that for every positive integer $n>5040$,\n\n$$\\widehat H(n)<\\tau(n).$$",
+      "title": "Erdős–Nicolas conjecture on reciprocal divisor differences"
+    },
+    "zh": {
+      "contribution": "形式化采用完整的正约数有限集，每对不同正约数计入一次，并用有理数精确表示倒数和及严格不等式。",
+      "credit": "保罗·埃尔德什与让-路易·尼古拉在一九八九年论文第 390 页提出这项猜想。Trureturing 随后给出了同一猜想的无条件 Lean 证明。",
+      "motivation": "把一个正整数的每一对不同正约数之差取倒数后求和。猜想问，是否对每个大于五千零四十的正整数，这个总和都严格小于它的正约数个数。",
+      "statement": "记 $\\tau(n)$ 为 $n$ 的正约数个数，将这些约数按递增顺序记为 $1=d_1<\\cdots<d_{\\tau(n)}=n$，并定义\n\n$$\\widehat H(n)=\\sum_{1\\le i<j\\le\\tau(n)}\\frac{1}{d_j-d_i}.$$\n\n证明对每个满足 $n>5040$ 的正整数 $n$，都有\n\n$$\\widehat H(n)<\\tau(n).$$",
+      "title": "关于正约数之差倒数和的 Erdős–Nicolas 猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-225752-34CD-ErdosNicolasReciprocalDivisorDifferences",
+  "review_scope": {
+    "boundary_cases": "The threshold excludes 5040. Each pair included in the sum has two distinct divisors in increasing order and a positive denominator.",
+    "correspondence": {
+      "conclusion": "The hatted reciprocal sum is strictly below the count of positive divisors of the same integer.",
+      "correspondence": "Increasing divisor indices in the source correspond one to one to divisors in increasing value order in the Lean sums. Both sides are compared exactly as rationals.",
+      "definitions": "The end of page 389 defines the divisor count. The top of page 390 lists the positive divisors and defines the hatted sum over increasing pairs.",
+      "hypotheses": "The strict lower threshold is the sole restriction on the positive integers in the conjecture.",
+      "reviewer": "site-review-CsuDHRysXvZkFexXbE_zmEV1SZylLyiFz2lP0Jri8K8",
+      "scope": "The target concerns the strict inequality on printed page 390. That paper also studies champion numbers and several other divisor and prime factor statistics.",
+      "source_statement": "The final mathematical paragraph of printed page 390 presents the conjecture for every integer strictly above 5040."
+    },
+    "dependencies": "The frozen statement imports Mathlib for the divisor finset and exact arithmetic. It is stated independently of the later proof and its certificates.",
+    "domains": "The input, the divisors and the positive gaps are natural numbers. The reciprocal terms, their finite sum and the comparison with the divisor count use rational numbers.",
+    "nonvacuity": "There are admissible inputs starting at 5041. At every such input the divisor set contains one and the input itself, which form a contributing pair.",
+    "preparer": "site-publication-fda14fb1596d917460e01f8d9dffe4cc8a65600c",
+    "reviewer": "site-review-CsuDHRysXvZkFexXbE_zmEV1SZylLyiFz2lP0Jri8K8",
+    "source_sha256": "aff83c7dea6e0bfe2a35bcb5229b9fa606122f947ac0892178e26d3d8ca8a5a5",
+    "target_digest": "eff20b3ee84e9d77bfe644aac0d1e491bda880c81d522302de0f164ba3cd3612"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "Jean-Louis Nicolas"
+    ],
+    "locator": "Number Theory and Applications, 1989. Printed page 390, the final mathematical paragraph before the closing literature note.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős and Jean-Louis Nicolas posed the conjecture in their 1989 paper. Trureturing provides an unconditional Lean proof of the strict threshold conjecture.",
+    "revision": "fda14fb1596d917460e01f8d9dffe4cc8a65600c",
+    "sha256": "aff83c7dea6e0bfe2a35bcb5229b9fa606122f947ac0892178e26d3d8ca8a5a5"
+  },
+  "source_digest": "aff83c7dea6e0bfe2a35bcb5229b9fa606122f947ac0892178e26d3d8ca8a5a5",
+  "sources": {
+    "README.md": {
+      "sha256": "aff83c7dea6e0bfe2a35bcb5229b9fa606122f947ac0892178e26d3d8ca8a5a5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 5040 < n →\n    (Finset.sum n.divisors fun d =>\n      Finset.sum n.divisors fun e =>\n        if d < e then ((e - d : ℕ) : ℚ)⁻¹ else 0) < (n.divisors.card : ℚ)\n",
+    "state": "preparing",
+    "target_digest": "eff20b3ee84e9d77bfe644aac0d1e491bda880c81d522302de0f164ba3cd3612"
+  },
+  "target_id": "proposition"
+}
