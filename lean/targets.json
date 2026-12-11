@@ -24,6 +24,30 @@
           "value": "此不等式以正约数个数控制所有不同正约数对的差的倒数和，并对超过原文门槛的每一个整数给出严格上界。"
         }
       },
+      "review": {
+        "boundary_cases": "The threshold excludes 5040. Each pair included in the sum has two distinct divisors in increasing order and a positive denominator.",
+        "correspondence": {
+          "conclusion": "The hatted reciprocal sum is strictly below the count of positive divisors of the same integer.",
+          "correspondence": "Increasing divisor indices in the source correspond one to one to divisors in increasing value order in the Lean sums. Both sides are compared exactly as rationals.",
+          "definitions": "The end of page 389 defines the divisor count. The top of page 390 lists the positive divisors and defines the hatted sum over increasing pairs.",
+          "hypotheses": "The strict lower threshold is the sole restriction on the positive integers in the conjecture.",
+          "reviewer": "site-review-CsuDHRysXvZkFexXbE_zmEV1SZylLyiFz2lP0Jri8K8",
+          "scope": "The target concerns the strict inequality on printed page 390. That paper also studies champion numbers and several other divisor and prime factor statistics.",
+          "source_statement": "The final mathematical paragraph of printed page 390 presents the conjecture for every integer strictly above 5040."
+        },
+        "dependencies": "The frozen statement imports Mathlib for the divisor finset and exact arithmetic. It is stated independently of the later proof and its certificates.",
+        "domains": "The input, the divisors and the positive gaps are natural numbers. The reciprocal terms, their finite sum and the comparison with the divisor count use rational numbers.",
+        "evidence": {
+          "audit_sha256": "e030b9cd811b35c7ac9d60aeb642a36bf636b495e5a7799a4bbc5df7fcfb96e6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "82cb97fb780f257554d97dd17729297c4122b74bf969ea3bc944378a69e984ee"
+        },
+        "nonvacuity": "There are admissible inputs starting at 5041. At every such input the divisor set contains one and the input itself, which form a contributing pair.",
+        "preparer": "site-publication-fda14fb1596d917460e01f8d9dffe4cc8a65600c",
+        "reviewer": "site-review-CsuDHRysXvZkFexXbE_zmEV1SZylLyiFz2lP0Jri8K8",
+        "source_sha256": "aff83c7dea6e0bfe2a35bcb5229b9fa606122f947ac0892178e26d3d8ca8a5a5",
+        "target_digest": "eff20b3ee84e9d77bfe644aac0d1e491bda880c81d522302de0f164ba3cd3612"
+      },
       "source": {
         "authors": [
           "Paul Erdős",
@@ -35,7 +59,7 @@
         "revision": "fda14fb1596d917460e01f8d9dffe4cc8a65600c",
         "sha256": "aff83c7dea6e0bfe2a35bcb5229b9fa606122f947ac0892178e26d3d8ca8a5a5"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "eff20b3ee84e9d77bfe644aac0d1e491bda880c81d522302de0f164ba3cd3612"
     }
   }

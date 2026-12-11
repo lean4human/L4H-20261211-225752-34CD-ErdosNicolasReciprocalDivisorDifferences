@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The least and greatest divisors are one and the input itself. Both endpoints are in the finset for every admissible input.",
+      "clause": "positive-divisors-and-cardinality",
+      "conclusion": "The cardinality on the right counts the very same elements used to index both sums on the left.",
+      "definitions": "For positive inputs, Nat.divisors contains exactly the distinct positive divisors. Its cardinality is the number denoted by tau in the manuscript.",
+      "dependencies": "The definition uses the Mathlib finite set of natural number divisors and its cardinality, followed by the exact rational cast.",
+      "hypotheses": "The outer strict threshold implies a positive input, which is the domain on which the divisor enumeration in the source is defined.",
+      "nonvacuity": "The integer 5041 is admissible and its divisor set already contains two distinct endpoints, one and 5041.",
+      "quantifiers": "For each integer in the statement, the two finite sums draw their indices from the full divisor set of that same integer.",
+      "scope_and_credit": "The authors define the divisor count at the end of printed page 389 and use the complete ordered divisor list at the start of page 390.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal divisors and descending pairs contribute zero through the other branch. Each active branch has a nonzero denominator.",
+      "clause": "reciprocal-gap-sum",
+      "conclusion": "The nested sum adds the reciprocal of each positive gap once and contributes zero for a diagonal pair or a pair in the opposite order.",
+      "definitions": "In the increasing order the natural difference of the larger divisor and the smaller divisor is positive. Casting it to the rationals and taking its inverse gives the source summand.",
+      "dependencies": "The formal expression uses finite summation and rational inversion, so each term and the total have exact values.",
+      "hypotheses": "The divisors belong to the same finite set. The branch condition forces the strict order required for a positive gap.",
+      "nonvacuity": "At 5041, the endpoint pair one and 5041 is included and contributes the positive reciprocal of 5040.",
+      "quantifiers": "For a fixed admissible input, an indexed pair with the first index smaller than the second corresponds bijectively to a divisor pair in increasing order.",
+      "scope_and_credit": "The hatted capital H near the top of printed page 390 sums over all pairs of positive divisors in increasing order. Page 390 also gives a separate adjacent gap sum.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The guard is false at 5040 and all smaller natural numbers. It is true at 5041 and every greater natural number.",
+      "clause": "universal-domain-and-threshold",
+      "conclusion": "Each natural number satisfying the guard is subject to the full strict inequality for its divisor sum and count.",
+      "definitions": "The literal natural number comparison in Lean represents precisely the numerical lower threshold used in the source sentence.",
+      "dependencies": "The guard uses only natural number order. The target supplies no prime factorization hypotheses or assumptions from other results in the paper.",
+      "hypotheses": "A natural number strictly above 5040 is positive, so the printed positivity convention is already implied by the guard.",
+      "nonvacuity": "The guard has infinitely many witnesses among the natural numbers, beginning with 5041.",
+      "quantifiers": "The universal natural number quantifier followed by the threshold implication ranges over every positive integer strictly above 5040.",
+      "scope_and_credit": "The final mathematical paragraph of printed page 390 states the conjecture for all inputs above 5040 after reporting a finite computation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality would violate the proposed bound at any admissible input. The conjecture leaves the value at 5040 outside its scope.",
+      "clause": "strict-upper-bound",
+      "conclusion": "The rational less-than sign places the divisor gap sum strictly below its divisor count, in the same direction as the printed inequality.",
+      "definitions": "The left operand is the unnormalized reciprocal sum. The right operand is the divisor count embedded exactly into the rational numbers.",
+      "dependencies": "Finite sums of reciprocals and the integer divisor count are rational. Rational order gives the same strict comparison as their ordinary numerical order.",
+      "hypotheses": "The guard alone selects the inputs for the bound. The conjecture contains no analytic or computational premise.",
+      "nonvacuity": "For admissible inputs both quantities are defined, and the positive contribution of the endpoint pair makes the left operand a genuine divisor sum.",
+      "quantifiers": "The strict comparison applies separately to the reciprocal sum and divisor count of each input covered by the outer quantifier.",
+      "scope_and_credit": "Erdős and Nicolas posed this strict inequality in 1989. Trureturing later supplied the unconditional Lean theorem covering the same quantifier and bound.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "82cb97fb780f257554d97dd17729297c4122b74bf969ea3bc944378a69e984ee",
+  "repository": "lean4human/L4H-20261211-225752-34CD-ErdosNicolasReciprocalDivisorDifferences",
+  "reviewer_operation": "site-review-CsuDHRysXvZkFexXbE_zmEV1SZylLyiFz2lP0Jri8K8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original conjecture and its definitions occur at the end of printed page 389 and on page 390. The anchored clauses cover the complete positive divisor list and count, the reciprocal sum over each increasing divisor pair, the universal strict threshold and the strict comparison with the count. The numerical observation before the conjecture supplies historical context. The other questions in the article have separate statements.",
+  "source_digest": "aff83c7dea6e0bfe2a35bcb5229b9fa606122f947ac0892178e26d3d8ca8a5a5",
+  "target_id": "proposition"
+}
